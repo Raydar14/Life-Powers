@@ -5,15 +5,22 @@ package com.lifepowers.core
  * Health Connect, or a watch and a ring both writing steps), only the highest ranked source present
  * is kept so sums are not doubled. Mirrors the source priority table in docs/DATA_SOURCES.md.
  * Sources are matched by prefix, so `health_connect` covers `health_connect:<package>`.
+ *
+ * Body measures list only Withings: its own API first, then the copy the Withings app writes to
+ * Health Connect. A day with neither keeps every source, as before, so a cuff or scale from another
+ * brand is never dropped.
  */
 object SourcePriority {
     const val OURA_API = "oura_api"
     const val HC_OURA = "health_connect:com.ouraring.oura"
     const val HC_SAMSUNG = "health_connect:com.sec.android.app.shealth"
     const val HC = "health_connect"
+    const val WITHINGS_API = "withings_api"
+    const val HC_WITHINGS = "health_connect:com.withings.wiscale2"
 
     private val ringFirst = listOf(OURA_API, HC_OURA, HC_SAMSUNG, HC)
     private val watchFirst = listOf(HC_SAMSUNG, HC, HC_OURA, OURA_API)
+    private val withingsFirst = listOf(WITHINGS_API, HC_WITHINGS)
 
     private val byMetric: Map<String, List<String>> = buildMap {
         listOf(
@@ -25,6 +32,9 @@ object SourcePriority {
         listOf(
             Metrics.ACTIVITY_STEPS, Metrics.ACTIVITY_ACTIVE_KCAL, Metrics.WORKOUT_SESSION, Metrics.HR_SAMPLE,
         ).forEach { put(it, watchFirst) }
+        listOf(
+            Metrics.WEIGHT, Metrics.BODY_FAT_PCT, Metrics.BP_SYSTOLIC, Metrics.BP_DIASTOLIC, Metrics.BP_PULSE,
+        ).forEach { put(it, withingsFirst) }
     }
 
     /** Lower is better. Null when the metric has no priority list or the source is not on it. */

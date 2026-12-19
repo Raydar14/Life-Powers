@@ -78,6 +78,7 @@ fun SettingsScreen(onNavigate: (String) -> Unit, onBack: () -> Unit, viewModel: 
     val state by viewModel.state.collectAsStateWithLifecycle()
     val syncing by viewModel.syncing.collectAsStateWithLifecycle()
     val healthNote by viewModel.healthConnectNote.collectAsStateWithLifecycle()
+    val withings by viewModel.withings.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     val healthPermissions = HealthConnectConnector.PERMISSIONS
@@ -116,6 +117,13 @@ fun SettingsScreen(onNavigate: (String) -> Unit, onBack: () -> Unit, viewModel: 
                 }
 
                 OuraRow(saved = state.ouraToken, onSave = { viewModel.saveOuraToken(it) })
+
+                ConnectionRow(
+                    title = "Withings",
+                    detail = if (withings.connected) "Scale and blood pressure cuff, connected" else "Scale and blood pressure cuff",
+                ) {
+                    InkButton(text = if (withings.connected) "Manage" else "Set up", onClick = { onNavigate(Routes.WITHINGS) })
+                }
 
                 ConnectionRow(title = "Phone usage", detail = "Screen time and last use before sleep") {
                     InkButton(text = "Open settings", onClick = {

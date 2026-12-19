@@ -349,7 +349,9 @@ Canonical unit in brackets. Day assignment rule tells the rollup which local day
 | glucose.overnight_mean | mg/dL | night ending | last (00:00 to 06:00 local) |
 | glucose.peak_post_meal | mg/dL | calendar | max (needs meal event within 3 h) |
 | weight | kg | calendar | mean |
-| body.fat_pct, body.muscle_kg, body.water_pct, body.bone_kg | pct or kg | calendar | mean |
+| body.fat_pct, body.fat_kg, body.muscle_kg, body.water_kg, body.bone_kg | pct or kg | calendar | mean |
+| body.visceral_fat | index | calendar | mean |
+| vascular.pwv | m/s | calendar | mean |
 | bp.systolic, bp.diastolic, bp.pulse | mmHg, bpm | calendar | mean, count, plus a 'morning' variant restricted to 05:00 to 10:00 |
 | hormone.lh, hormone.e3g, hormone.pdg, hormone.fsh | vendor units (mIU/mL, ng/mL, ug/mL, mIU/mL) | calendar | last |
 | screen.total_min | min | calendar | sum |
