@@ -2,7 +2,7 @@
 
 One section per device. For each: what it measures, how the data can leave the vendor, which path
 the app uses, and what is known to be missing. "Health Connect" means the Android Health Connect
-platform; the user connects the vendor app to it once and the Life Powers app reads from it.
+platform; the user connects the vendor app to it once and the Body Powers app reads from it.
 
 Verified against vendor documentation in October 2026. Vendor policies change, so recheck before
 implementing each adapter.

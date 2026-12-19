@@ -1,4 +1,4 @@
-# Life Powers: Personal Health Picture
+# Body Powers: Personal Health Picture
 
 A design for an app that pulls together every biometric and behavioral data stream you already
 generate, puts it on one timeline, adds a daily voice check-in that hears how you feel, and shows

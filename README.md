@@ -1,4 +1,4 @@
-# Life Powers
+# Body Powers
 
 A personal health picture: one app that combines Oura Ring, hormone monitor, Galaxy Watch, continuous
 glucose monitor, smart scale, smart blood pressure monitor, phone screen time, and a daily voice

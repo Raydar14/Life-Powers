@@ -364,7 +364,7 @@ class WorldRepositoryImpl @Inject constructor(
     private companion object {
         const val TAG = "World"
         const val ROUTE_SKY = "sky"
-        const val USER_AGENT = "LifePowers/0.1 (Android)"
+        const val USER_AGENT = "BodyPowers/0.1 (Android)"
         const val SOURCE_ASTRONOMY = "astronomy_engine"
         const val SOURCE_NOAA = "noaa_swpc"
         const val ARCHIVE_CHUNK_DAYS = 90
