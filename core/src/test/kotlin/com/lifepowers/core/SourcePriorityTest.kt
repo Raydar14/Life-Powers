@@ -36,4 +36,25 @@ class SourcePriorityTest {
         val kept = SourcePriority.select(listOf(d1, d2a, d2b)).map { it.value }
         assertEquals(listOf(5000.0, 6100.0), kept)
     }
+
+    @Test fun withingsApiWinsWeightOverItsHealthConnectCopy() {
+        val api = Sample(Metrics.WEIGHT, 64.2, ms("2026-10-16T07:10"), null, -420, SourcePriority.WITHINGS_API)
+        val hc = Sample(Metrics.WEIGHT, 64.2, ms("2026-10-16T07:10"), null, -420, SourcePriority.HC_WITHINGS)
+        val kept = SourcePriority.select(listOf(hc, api))
+        assertEquals(listOf(SourcePriority.WITHINGS_API), kept.map { it.source })
+    }
+
+    @Test fun withingsCuffReplacesOtherPressureSourcesThatDay() {
+        val cuff = Sample(Metrics.BP_SYSTOLIC, 118.0, ms("2026-10-16T08:00"), null, -420, SourcePriority.WITHINGS_API)
+        val copy = Sample(Metrics.BP_SYSTOLIC, 118.0, ms("2026-10-16T08:00"), null, -420, SourcePriority.HC_WITHINGS)
+        val watch = Sample(Metrics.BP_SYSTOLIC, 121.0, ms("2026-10-16T08:01"), null, -420, SourcePriority.HC_SAMSUNG)
+        val kept = SourcePriority.select(listOf(cuff, copy, watch))
+        assertEquals(listOf(SourcePriority.WITHINGS_API), kept.map { it.source })
+    }
+
+    @Test fun bodyMeasuresWithoutWithingsKeepEverySource() {
+        val a = Sample(Metrics.WEIGHT, 64.0, ms("2026-10-16T07:00"), null, -420, SourcePriority.HC_SAMSUNG)
+        val b = Sample(Metrics.WEIGHT, 64.4, ms("2026-10-16T21:00"), null, -420, "health_connect:com.other.scale")
+        assertEquals(2, SourcePriority.select(listOf(a, b)).size)
+    }
 }

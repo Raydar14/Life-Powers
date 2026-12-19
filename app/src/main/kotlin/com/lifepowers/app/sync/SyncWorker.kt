@@ -100,7 +100,7 @@ class SyncWorker @AssistedInject constructor(
             )
         }
         val notification: Notification = Notification.Builder(applicationContext, CHANNEL_ID)
-            .setContentTitle("Life Powers")
+            .setContentTitle("Body Powers")
             .setContentText("Syncing your data")
             .setSmallIcon(android.R.drawable.stat_notify_sync)
             .setOngoing(true)

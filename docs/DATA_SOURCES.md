@@ -2,7 +2,7 @@
 
 One section per device. For each: what it measures, how the data can leave the vendor, which path
 the app uses, and what is known to be missing. "Health Connect" means the Android Health Connect
-platform; the user connects the vendor app to it once and the Life Powers app reads from it.
+platform; the user connects the vendor app to it once and the Body Powers app reads from it.
 
 Verified against vendor documentation in October 2026. Vendor policies change, so recheck before
 implementing each adapter.
@@ -113,12 +113,13 @@ matter. The app is explicitly not for dosing decisions.
 
 | Brand | Path | Notes |
 |---|---|---|
-| Withings | Withings API (OAuth 2.0, webhooks per user) and Health Connect | Full body composition by measure type code. Development apps are restricted to whitelisted accounts, which is fine for one user. Redirect URI must be a public URL, so a tiny static redirect page is needed. |
+| Withings | Withings API (OAuth 2.0 with the person's own free developer app) and Health Connect | Full body composition by measure type code. The app opens the Withings sign in page inside itself and catches the callback address before it loads, so the callback URL never needs a real page. Built in. |
 | Renpho, Eufy, Wyze, others | Health Connect | Weight and body fat reliably. Other composition fields vary by vendor. |
 | Garmin Index | Health Connect via Garmin Connect | Garmin's own API is for business partners. |
 
 **App uses.** Health Connect for weight, body fat, body water, bone mass, lean mass where present.
-Withings API only if the scale is Withings and more detail is wanted.
+Withings API when the scale is Withings: Settings, Withings. It adds fat mass, muscle, water, bone,
+visceral fat, and pulse wave velocity, and its readings replace the Withings copy in Health Connect.
 
 **Missing.** Nothing that matters for trend analysis. The app averages over 7 days anyway.
 
@@ -128,7 +129,7 @@ Withings API only if the scale is Withings and more detail is wanted.
 
 | Brand | Path | Notes |
 |---|---|---|
-| Withings BPM Connect or Core | Withings API and Health Connect | Same API as the scale. |
+| Withings BPM Connect or Core | Withings API and Health Connect | Same API and the same sign in as the scale. Pulse is kept only from cuff readings. |
 | Omron | Omron Connect app to Health Connect | Confirm the specific model supports Health Connect in Omron Connect settings. |
 | Qardio, iHealth, others | Health Connect | Most vendors added Health Connect after Google Fit sync was retired. |
 | Any | Manual entry | Two numbers and a pulse. Always available. |
@@ -264,8 +265,8 @@ this list. The other copy stays in raw storage.
 | Daytime heart rate | Galaxy Watch via Health Connect, Oura |
 | Steps, workouts | Galaxy Watch via Health Connect, Oura |
 | Glucose | Dexcom API, Health Connect, LibreView import |
-| Weight, body composition | Withings API, Health Connect |
-| Blood pressure | Withings API, Health Connect, manual |
+| Weight, body composition | Withings API, Withings via Health Connect; on a day with neither, every source is kept |
+| Blood pressure | Withings API, Withings via Health Connect; on a day with neither, every source is kept |
 | Hormones | Inito PDF import, manual |
 | Screen time | UsageStatsManager |
 | Voice and words affect metrics | Voice check-in |

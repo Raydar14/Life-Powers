@@ -21,7 +21,7 @@ object BackupCrypto {
     private const val TAG_BITS = 128
 
     class WrongPasswordException : Exception("The password does not open this backup.")
-    class NotABackupException : Exception("This file is not a Life Powers backup.")
+    class NotABackupException : Exception("This file is not a Body Powers backup.")
 
     private fun key(password: CharArray, salt: ByteArray, iterations: Int): SecretKeySpec {
         val spec = PBEKeySpec(password, salt, iterations, 256)

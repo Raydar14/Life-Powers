@@ -52,6 +52,7 @@ import com.lifepowers.app.ui.screens.journal.TarotPullScreen
 import com.lifepowers.app.ui.screens.journal.TarotScreen
 import com.lifepowers.app.ui.screens.patterns.PatternsScreen
 import com.lifepowers.app.ui.screens.privacy.PrivacyScreen
+import com.lifepowers.app.ui.screens.withings.WithingsScreen
 import com.lifepowers.app.ui.screens.profile.ProfileScreen
 import com.lifepowers.app.ui.screens.settings.SettingsScreen
 import com.lifepowers.app.ui.screens.sky.SkyScreen
@@ -100,6 +101,9 @@ object Routes {
 
     /** Privacy and data: backup, restore, export, delete, and what has left the phone. */
     const val PRIVACY = "privacy"
+
+    /** Withings setup and sign in. */
+    const val WITHINGS = "withings"
 
     fun breatheSummary(id: Long): String = "breathe/summary/$id"
     fun experiment(id: Long): String = "experiment/$id"
@@ -335,6 +339,7 @@ fun LifePowersApp(
 
                 // Privacy and data
                 composable(Routes.PRIVACY) { PrivacyScreen(onNavigate = go, onBack = back) }
+                composable(Routes.WITHINGS) { WithingsScreen(onBack = back) }
             }
 
             // A notice tap names a route; open it once the graph exists.

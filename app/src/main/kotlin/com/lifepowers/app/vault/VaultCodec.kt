@@ -117,7 +117,7 @@ object VaultCodec {
         return null
     }
 
-    const val NOT_A_BACKUP = "This file is not a Life Powers backup."
+    const val NOT_A_BACKUP = "This file is not a Body Powers backup."
 
     // Settings
 
@@ -188,8 +188,8 @@ object VaultCodec {
 
     // Names and confirmations
 
-    fun backupFileName(date: LocalDate): String = "life-powers-$date.lpbackup"
-    fun exportFileName(date: LocalDate): String = "life-powers-$date.zip"
+    fun backupFileName(date: LocalDate): String = "body-powers-$date.lpbackup"
+    fun exportFileName(date: LocalDate): String = "body-powers-$date.zip"
 
     /** Delete everything goes ahead only once the person has typed the word. */
     fun deleteConfirmed(typed: String): Boolean = typed.trim().equals("delete", ignoreCase = true)

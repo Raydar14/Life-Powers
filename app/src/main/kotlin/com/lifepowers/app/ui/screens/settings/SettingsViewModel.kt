@@ -2,6 +2,7 @@ package com.lifepowers.app.ui.screens.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.lifepowers.app.connectors.WithingsSecrets
 import com.lifepowers.app.domain.LocationMode
 import com.lifepowers.app.domain.LocationSetting
 import com.lifepowers.app.domain.ProfileRepository
@@ -15,6 +16,7 @@ import com.lifepowers.core.OpenMeteo
 import com.lifepowers.core.HormonalModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -57,7 +59,15 @@ class SettingsViewModel @Inject constructor(
     private val syncManager: SyncManager,
     profileRepository: ProfileRepository,
     private val worldRepository: WorldRepository,
+    withingsSecrets: WithingsSecrets,
 ) : ViewModel() {
+
+    /** Whether Withings is set up and signed in. Never holds a secret. */
+    val withings: StateFlow<WithingsSecrets.Status> = withingsSecrets.status
+
+    init {
+        viewModelScope.launch(Dispatchers.IO) { withingsSecrets.refreshStatus() }
+    }
 
     /** Where the app thinks you are, and the sky notice settings. */
     val location: StateFlow<LocationSetting> = worldRepository.location

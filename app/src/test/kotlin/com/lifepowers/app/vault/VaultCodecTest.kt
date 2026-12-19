@@ -120,8 +120,8 @@ class VaultCodecTest {
 
     @Test
     fun namesAndConfirmation() {
-        assertEquals("life-powers-2026-10-17.lpbackup", VaultCodec.backupFileName(LocalDate.of(2026, 10, 17)))
-        assertEquals("life-powers-2026-10-17.zip", VaultCodec.exportFileName(LocalDate.of(2026, 10, 17)))
+        assertEquals("body-powers-2026-10-17.lpbackup", VaultCodec.backupFileName(LocalDate.of(2026, 10, 17)))
+        assertEquals("body-powers-2026-10-17.zip", VaultCodec.exportFileName(LocalDate.of(2026, 10, 17)))
         assertTrue(VaultCodec.deleteConfirmed(" delete "))
         assertTrue(VaultCodec.deleteConfirmed("Delete"))
         assertFalse(VaultCodec.deleteConfirmed("delet"))

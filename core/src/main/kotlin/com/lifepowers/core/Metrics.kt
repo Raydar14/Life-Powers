@@ -44,6 +44,12 @@ object Metrics {
     const val GLUCOSE_OVERNIGHT_MEAN = "glucose.overnight_mean"
     const val WEIGHT = "weight"
     const val BODY_FAT_PCT = "body.fat_pct"
+    const val BODY_FAT_KG = "body.fat_kg"
+    const val BODY_MUSCLE_KG = "body.muscle_kg"
+    const val BODY_WATER_KG = "body.water_kg"
+    const val BODY_BONE_KG = "body.bone_kg"
+    const val BODY_VISCERAL_FAT = "body.visceral_fat"
+    const val VASCULAR_PWV = "vascular.pwv"
     const val BP_SYSTOLIC = "bp.systolic"
     const val BP_DIASTOLIC = "bp.diastolic"
     const val BP_PULSE = "bp.pulse"
@@ -115,6 +121,12 @@ object Metrics {
         MetricSpec(GLUCOSE_OVERNIGHT_MEAN, "mg/dL", DayRule.NIGHT_ENDING, listOf(Agg.LAST), false),
         MetricSpec(WEIGHT, "kg", DayRule.CALENDAR, listOf(Agg.MEAN)),
         MetricSpec(BODY_FAT_PCT, "pct", DayRule.CALENDAR, listOf(Agg.MEAN)),
+        MetricSpec(BODY_FAT_KG, "kg", DayRule.CALENDAR, listOf(Agg.MEAN)),
+        MetricSpec(BODY_MUSCLE_KG, "kg", DayRule.CALENDAR, listOf(Agg.MEAN)),
+        MetricSpec(BODY_WATER_KG, "kg", DayRule.CALENDAR, listOf(Agg.MEAN)),
+        MetricSpec(BODY_BONE_KG, "kg", DayRule.CALENDAR, listOf(Agg.MEAN)),
+        MetricSpec(BODY_VISCERAL_FAT, "index", DayRule.CALENDAR, listOf(Agg.MEAN), false),
+        MetricSpec(VASCULAR_PWV, "m/s", DayRule.CALENDAR, listOf(Agg.MEAN), false),
         MetricSpec(BP_SYSTOLIC, "mmHg", DayRule.CALENDAR, listOf(Agg.MEAN, Agg.COUNT), false),
         MetricSpec(BP_DIASTOLIC, "mmHg", DayRule.CALENDAR, listOf(Agg.MEAN, Agg.COUNT), false),
         MetricSpec(BP_PULSE, "bpm", DayRule.CALENDAR, listOf(Agg.MEAN)),
